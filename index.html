@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacNerdStats</title>
+<meta name="description" content="A menu bar app that records how long your Mac is on, how long you work in which app, and how far your mouse travels. Everything stays on your Mac.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0D1733">
+<meta property="og:title" content="MacNerdStats">
+<meta property="og:description" content="Your day on the Mac, in numbers. Everything stays on your Mac.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zaybon.github.io/macnerdstats/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">MacNerdStats</a>
+    <a href="#statistics">Statistics</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#questions">Questions</a>
+    <a class="get" href="#video">Video</a>
+  </nav>
+
+  <div class="wrap stage" id="top">
+    <div class="intro">
+      <h1>Your day on the Mac, in numbers</h1>
+      <p class="lead">MacNerdStats sits in the menu bar and records how long your Mac is on, how long you work in which app, and how far your mouse travels. Everything stays on your Mac.</p>
+      <p><a class="button" href="#video">Watch the video</a></p>
+      <p class="fine">Coming soon for macOS 13 or later, Apple silicon and Intel.</p>
+    </div>
+    <div class="show">
+      <figure class="window">
+        <figcaption><i></i><i></i><i></i>MacNerdStats</figcaption>
+        <img src="img/overview-dark.png" width="1000" height="760" alt="The Statistics window: a week with working time, screen time and time per app">
+      </figure>
+      <img class="panel" src="img/panel-dark.png" width="280" height="446" alt="The menu bar panel: today's times, today's apps and the last seven days">
+    </div>
+  </div>
+
+  <section class="wrap live" aria-labelledby="live">
+    <h2 id="live">Your mouse on this page</h2>
+    <dl>
+      <div><dd id="way">–</dd><dt>Distance</dt></div>
+      <div><dd id="top-speed">–</dd><dt>Top speed</dt></div>
+      <div><dd id="clicks">0</dd><dt>Clicks</dt></div>
+      <div><dd id="fastest">–</dd><dt>Fastest two clicks</dt></div>
+    </dl>
+    <p class="fine">Move around: the squares behind this text remember where you were. Your browser counts this by itself and sends nothing. The app does the same for the whole Mac, with the real size of your screens.</p>
+  </section>
+</header>
+
+<main>
+<section class="wrap" id="video">
+  <h2>The whole app in 88 seconds</h2>
+  <video controls playsinline preload="none" poster="video/walkthrough.jpg" width="1920" height="1080" aria-label="A walk through MacNerdStats: menu bar, statistics, mouse, rulers, privacy">
+    <source src="video/walkthrough.mp4" type="video/mp4">
+    <a href="video/walkthrough.mp4">Download the video</a>
+  </video>
+  <p class="fine centre">There is music, but nobody talks: everything is written in the picture.</p>
+</section>
+
+<section class="wrap" id="statistics">
+  <h2>Three pages, from useful to nerdy</h2>
+  <div class="tabs" role="tablist" aria-label="Pages of the Statistics window">
+    <button role="tab" id="tab-overview" aria-controls="page-overview" aria-selected="true"><b>Overview</b><span>When you worked, in which apps, and how it compares with the period before.</span></button>
+    <button role="tab" id="tab-nerd" aria-controls="page-nerd" aria-selected="false" tabindex="-1"><b>Nerd Stats</b><span>Attention half-life, an actogram, nights, Benford’s law and other things nobody asked for.</span></button>
+    <button role="tab" id="tab-mouse" aria-controls="page-mouse" aria-selected="false" tabindex="-1"><b>Mouse</b><span>Clicks, distance, speed and heat maps for every screen. Trackpads count, too.</span></button>
+  </div>
+  <div class="page" role="tabpanel" id="page-overview" aria-labelledby="tab-overview">
+    <figure class="window">
+      <figcaption><i></i><i></i><i></i>MacNerdStats</figcaption>
+      <div class="scroll" tabindex="0" role="group" aria-label="Picture of the Overview page"><picture><source srcset="img/overview-dark.png" media="(prefers-color-scheme: dark)"><img src="img/overview-light.png" width="1000" height="760" alt="Overview: bars per day for Mac on, screen on and working, then the ranking of apps, focus blocks and rhythm"></picture></div>
+    </figure>
+  </div>
+  <div class="page" role="tabpanel" id="page-nerd" aria-labelledby="tab-nerd" hidden>
+    <figure class="window">
+      <figcaption><i></i><i></i><i></i>MacNerdStats</figcaption>
+      <div class="scroll" tabindex="0" role="group" aria-label="Picture of the Nerd Stats page"><picture><source srcset="img/nerd-dark.png" media="(prefers-color-scheme: dark)"><img src="img/nerd-light.png" width="1000" height="760" loading="lazy" alt="Nerd Stats: an actogram of a month, with every day as a row, and the nights when the Mac was left alone"></picture></div>
+    </figure>
+  </div>
+  <div class="page" role="tabpanel" id="page-mouse" aria-labelledby="tab-mouse" hidden>
+    <figure class="window">
+      <figcaption><i></i><i></i><i></i>MacNerdStats</figcaption>
+      <div class="scroll" tabindex="0" role="group" aria-label="Picture of the Mouse page"><picture><source srcset="img/mouse-dark.png" media="(prefers-color-scheme: dark)"><img src="img/mouse-light.png" width="1000" height="760" loading="lazy" alt="Mouse: clicks per minute, fastest clicks, distance and speed, with clicks by time of day and per day"></picture></div>
+    </figure>
+  </div>
+  <p class="fine centre">Pictures and figures on this page show made-up example data.</p>
+</section>
+
+<section class="figures">
+  <div class="wrap">
+    <h2>Things you will find out about yourself</h2>
+    <dl>
+      <div><dd>2.05 km</dd><dt><b>is how far a pointer can travel in a week.</b> The hand only moved 314 m. Check both with a real ruler.</dt></div>
+      <div><dd>3 m 38 s</dd><dt><b>is an attention half-life.</b> After that time, half of your stays in an app are over.</dt></div>
+      <div><dd>78 ms</dd><dt><b>lie between the two fastest clicks.</b> Anything below 20 ms isn’t a finger and doesn’t count.</dt></div>
+      <div><dd>106 ms</dd><dt><b>is the price of every doubling of distance.</b> Psychologists call it Fitts’s law. The app checks whether you obey it.</dt></div>
+      <div><dd>16.8 ×</dd><dt><b>the speed of a garden snail,</b> on average, while the pointer is moving.</dt></div>
+      <div><dd>28</dd><dt><b>is an Eddington number:</b> at least 28 quarter hours of work on 28 days. The next one is always harder.</dt></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap split" id="always">
+  <div>
+    <h2>It runs, so the numbers are complete</h2>
+    <p>MacNerdStats starts when you log in and keeps recording while its windows are closed or its icon is hidden. If it ever stops, macOS starts it again within seconds.</p>
+    <p>Sleep and shutdown aren’t counted as Mac time. Reading counts as work: the clock runs on for a few minutes after your last input, and you decide how many. Apps that aren’t work can be left out.</p>
+  </div>
+  <picture><source srcset="img/panel-dark.png" media="(prefers-color-scheme: dark)"><img class="panel" src="img/panel-light.png" width="280" height="446" loading="lazy" alt="The menu bar panel with today's times and apps"></picture>
+</section>
+
+<section class="wrap" id="privacy">
+  <h2>What it knows, and what it never learns</h2>
+  <div class="know">
+    <div>
+      <h3>Recorded, on your Mac only</h3>
+      <ul class="yes">
+        <li>When the Mac and its screens were on</li>
+        <li>Which app was in front, and for how long</li>
+        <li>Mouse totals per day, hour and app</li>
+        <li>A coarse grid of 32 × 18 squares per screen</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Never recorded</h3>
+      <ul class="no">
+        <li>Apps you choose, not even their names</li>
+        <li>What you type, not even how much</li>
+        <li>Websites, documents and window titles</li>
+        <li>What you click on, or the path of your pointer</li>
+        <li>Pictures of your screen</li>
+      </ul>
+    </div>
+  </div>
+  <p>The app needs no permission for screen recording, accessibility or input monitoring. There is no account. Your history is plain text in a folder you can open, and you can export it as a table. The only thing the app asks the internet is whether there is a new version. It asks this website once a day, without telling it anything about you or your Mac, and you can switch that off.</p>
+</section>
+
+<section class="wrap" id="questions">
+  <h2>Questions</h2>
+  <details><summary>Does it slow down my Mac?</summary><p>Hardly. On an M5 Max it used about 1 % of one processor core while the mouse was moving, and practically nothing at rest.</p></details>
+  <details><summary>Can it show the time before I installed it?</summary><p>No. macOS keeps no such history, so every number starts at zero on the day you install the app.</p></details>
+  <details><summary>Why does macOS mention a background item?</summary><p>That is the part that starts MacNerdStats at login and keeps it running. You find it in System Settings under General, Login Items.</p></details>
+  <details><summary>How do I remove it?</summary>
+    <p>Open Settings, General, and click Uninstall. You decide whether your history goes, too. “Delete Everything” leaves nothing behind: no history, no settings, no caches, no background item.</p>
+    <p>Dragging the app to the Trash isn’t enough, because macOS would keep trying to start it. If the app doesn’t open any more, paste this line into Terminal:</p>
+    <pre tabindex="0"><code>bash /Applications/MacNerdStats.app/Contents/Resources/uninstall.sh --everything</code></pre></details>
+</section>
+</main>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <img src="img/icon.png" width="150" height="150" alt="" loading="lazy">
+    <div>
+      <h2>Coming soon</h2>
+      <p>MacNerdStats can’t be downloaded yet. It will need macOS 13 or later, on Apple silicon or Intel.</p>
+      <p>To hear when it is ready, open <a href="https://github.com/zaybon/macnerdstats">MacNerdStats on GitHub</a> and choose Watch, Custom, Releases.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>MacNerdStats</p>
+  <p>This website sets no cookies and loads nothing from other servers. It is hosted by GitHub, which logs visitors’ IP addresses for security (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>).</p>
+  <p>Questions and ideas: <a href="https://github.com/zaybon/macnerdstats">MacNerdStats on GitHub</a></p>
+  <p>Mac and macOS are trademarks of Apple Inc. This app is not made by Apple.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
